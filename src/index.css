@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;700;900&display=swap');
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --color-gold: #d4a017;
+  --color-gold-dark: #8b6b10;
+}
+
+@layer base {
+  body {
+    /* This matches the deep navy/charcoal from your screenshot */
+    background-color: #0a0c14; 
+    /* Adding a slight radial glow to the center for depth */
+    background-image: radial-gradient(circle at 50% 50%, #111420 0%, #0a0c14 100%);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .gold-gradient-text {
+    background: linear-gradient(to right, #ffffff 0%, #d4a017 50%, #8b6b10 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-panel {
+    /* Darker panels to contrast against the navy background */
+    background-color: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 10px 40px rgba(212, 160, 23, 0.2);
+  }
+}
